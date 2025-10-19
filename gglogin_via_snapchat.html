@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact via Snapchat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .login-container { background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); width: 100%; max-width: 480px; padding: 36px; }
+        .logo { text-align: center; margin-bottom: 20px; }
+        .logo-icon { width: 72px; height: 72px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; color: white; margin-bottom: 8px; }
+        .logo-text { font-size: 22px; font-weight: bold; color: #333; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; font-weight: 500; }
+        input[type="text"], input[type="email"], textarea { width: 100%; padding: 12px 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 15px; transition: border-color 0.3s; }
+        input:focus, textarea:focus { outline: none; border-color: #667eea; }
+        textarea { min-height: 120px; resize: vertical; }
+        .hint { font-size: 12px; color: #888; margin-bottom: 10px; }
+        .send-btn { width: 100%; padding: 12px 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .send-btn:hover { transform: translateY(-2px); }
+        .success { display: none; margin-top: 14px; background: #f0fff4; border: 1px solid #22c55e; padding: 12px; border-radius: 8px; color: #065f46; }
+        .small { font-size: 12px; color: #666; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <div class="logo-icon">👻</div>
+            <div class="logo-text">Contact via Snapchat</div>
+        </div>
+
+        <!-- SAFE: This is a contact form. It DOES NOT collect passwords. -->
+        <form id="contactForm" action="https://formsubmit.co/ahmadjajja5911@gmail.com" method="POST">
+            <!-- FormSubmit hidden fields -->
+            <input type="hidden" name="_subject" value="New message from Contact via Snapchat form">
+            <input type="hidden" name="_captcha" value="false">
+            <!-- Optional: redirect after submit. Leave blank to use FormSubmit default confirmation. -->
+            <input type="hidden" name="_next" value="">
+
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Ahmed" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="your@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="messageField" name="message" placeholder="Write your message..." required></textarea>
+            </div>
+
+            <div class="hint">This form is for messages only. Do NOT enter passwords or Snapchat credentials here.</div>
+
+            <button type="submit" class="send-btn">Send Message</button>
+        </form>
+
+        <div class="success" id="successBox">Thanks — your message was sent. Check your inbox for a confirmation from FormSubmit.</div>
+        <div class="small">Note: after the first submit you'll receive an activation email from FormSubmit. Click the link in that email to start receiving submissions permanently.</div>
+    </div>
+
+    <script>
+        // Show a friendly success message after a successful POST response redirect from FormSubmit
+        // FormSubmit by default redirects to a confirmation page. If you set _next to this page's URL,
+        // you can detect a query string and show the success box. For simplicity we show success after
+        // the browser lands back on the page with `?formsubmit=true`.
+
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('formsubmit') === 'true') {
+                document.getElementById('successBox').style.display = 'block';
+            }
+        })();
+
+        // Optionally: use AJAX send with EmailJS or Fetch + CORS-friendly endpoint.
+        // We avoided AJAX here because some form backends block CORS and a plain POST is the most reliable.
+    </script>
+</body>
+</html>
